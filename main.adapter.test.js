@@ -139,4 +139,74 @@ describe('main.js adapter', () => {
 
         assert.strictEqual(maxRunning, 1);
     });
+
+    describe('protocol', () => {
+        const refused = Object.assign(new Error('connect ECONNREFUSED 192.168.0.7:9999'), {code: 'ECONNREFUSED'});
+
+        /** records each getDevice call's transport; legacy (tcp) calls fail with `legacyError` */
+        function stubClient(adapter, legacyError) {
+            const calls = [];
+            adapter.client.getDevice = async (deviceOptions, sendOptions) => {
+                const transport = (sendOptions && sendOptions.transport) || 'tcp';
+                calls.push(transport);
+                if (transport === 'tcp' && legacyError) {
+                    throw legacyError;
+                }
+                assert.deepStrictEqual(deviceOptions.defaultSendOptions, transport === 'klap' ? {transport: 'klap'} : undefined);
+                return fakePlug();
+            };
+            return calls;
+        }
+
+        it('auto moves a device that refuses port 9999 to KLAP, and keeps it there', async () => {
+            const adapter = loadAdapter();
+            adapter.config.devices = [{ip: '192.168.0.7', name: 'new plug', active: true}];
+            const calls = stubClient(adapter, refused);
+
+            await adapter.getKasaDevice('192.168.0.7');
+            await adapter.getKasaDevice('192.168.0.7');
+
+            assert.deepStrictEqual(calls, ['tcp', 'klap', 'klap']);
+            assert.ok(adapter.logs.some(([level, msg]) => level === 'info' && msg.includes('KLAP')));
+        });
+
+        it('auto stays on port 9999 for other errors', async () => {
+            const adapter = loadAdapter();
+            adapter.config.devices = [{ip: '192.168.0.7', name: 'plug', active: true}];
+            const calls = stubClient(adapter, new Error('Socket connection Timeout'));
+
+            await assert.rejects(adapter.getKasaDevice('192.168.0.7'), /Timeout/);
+
+            assert.deepStrictEqual(calls, ['tcp']);
+        });
+
+        it('legacy never tries KLAP', async () => {
+            const adapter = loadAdapter();
+            adapter.config.devices = [{ip: '192.168.0.7', name: 'plug', active: true, protocol: 'legacy'}];
+            const calls = stubClient(adapter, refused);
+
+            await assert.rejects(adapter.getKasaDevice('192.168.0.7'), /ECONNREFUSED/);
+
+            assert.deepStrictEqual(calls, ['tcp']);
+        });
+
+        it('klap goes straight to KLAP', async () => {
+            const adapter = loadAdapter();
+            adapter.config.devices = [{ip: '192.168.0.7', name: 'plug', active: true, protocol: 'klap'}];
+            const calls = stubClient(adapter);
+
+            await adapter.getKasaDevice('192.168.0.7');
+
+            assert.deepStrictEqual(calls, ['klap']);
+        });
+
+        it('passes the TP-Link account to the client', async () => {
+            const adapter = loadAdapter();
+            adapter.config = {klapUsername: 'me@example.com', klapPassword: 'secret', interval: 30};
+
+            await adapter.initialization();
+
+            assert.deepStrictEqual(adapter.client.klapCredentials, {username: 'me@example.com', password: 'secret'});
+        });
+    });
 });

@@ -40,6 +40,50 @@
                     "lg": 4,
                     "xl": 4
                 },
+                "header_Klap": {
+                    "type": "header",
+                    "text": "TP-Link account (KLAP devices)",
+                    "newLine": true,
+                    "size": 2,
+                    "style": {
+                        "marginTop": 20
+                    },
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "text_KlapInfo": {
+                    "type": "staticText",
+                    "text": "Newer Kasa firmware is controlled over KLAP and needs the TP-Link account the device was set up with. Devices never added to an account work without it.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "klapUsername": {
+                    "type": "text",
+                    "label": "TP-Link account email",
+                    "newLine": true,
+                    "trim": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "klapPassword": {
+                    "type": "password",
+                    "label": "TP-Link account password",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 6,
+                    "lg": 4,
+                    "xl": 4
+                },
                 "header_Devices": {
                     "type": "header",
                     "text": "monitoring Devices",
@@ -103,6 +147,18 @@
                             "width": "15%",
                             "validator": "data.ip != null && data.ip != undefined && data.ip.length > 5",
                             "validatorNoSaveOnError": true
+                        },
+                        {
+                            "type": "select",
+                            "title": "Protocol",
+                            "attr": "protocol",
+                            "width": "15%",
+                            "default": "auto",
+                            "options": [
+                                { "label": "Auto", "value": "auto" },
+                                { "label": "Legacy (port 9999)", "value": "legacy" },
+                                { "label": "KLAP (port 80)", "value": "klap" }
+                            ]
                         }
                     ]
                 }
