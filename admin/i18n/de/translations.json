@@ -8,5 +8,10 @@
     "Add new devices": "Gerät hinzufügen",
     "interval": "Abfrage Intervall[sec]",
     "IP Address": "IP Adresse",
-    "Device Name": "Name"
+    "Device Name": "Name",
+    "TP-Link account (KLAP devices)": "TP-Link-Konto (KLAP-Geräte)",
+    "Newer Kasa firmware is controlled over KLAP and needs the TP-Link account the device was set up with. Devices never added to an account work without it.": "Neuere Kasa-Firmware wird über KLAP gesteuert und braucht das TP-Link-Konto, mit dem das Gerät eingerichtet wurde. Geräte, die nie einem Konto hinzugefügt wurden, funktionieren ohne.",
+    "TP-Link account email": "TP-Link-Konto E-Mail",
+    "TP-Link account password": "TP-Link-Konto Passwort",
+    "Protocol": "Protokoll"
 }

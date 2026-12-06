@@ -164,8 +164,12 @@
   },
   "native": {
     "interval": 30,
-    "warning": false
+    "warning": false,
+    "klapUsername": "",
+    "klapPassword": ""
   },
+  "encryptedNative": ["klapPassword"],
+  "protectedNative": ["klapPassword"],
   "objects": [],
   "instanceObjects": [
     {

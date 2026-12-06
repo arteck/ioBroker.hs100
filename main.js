@@ -51,6 +51,8 @@ class hs100Controll extends utils.Adapter {
             defaultSendOptions: {timeout: 20000, transport: 'tcp'},
         });
         this.interval = MIN_INTERVAL;
+        // devices on protocol "auto" that refused port 9999 and answered over KLAP instead
+        this.klapDetected = new Set();
         this.requestInterval = null;
         this.polling = false;
         this.unloaded = false;
@@ -85,6 +87,7 @@ class hs100Controll extends utils.Adapter {
                 clearInterval(this.requestInterval);
                 this.requestInterval = null;
             }
+            this.client.closeKlapConnections();
 
             this.log.info('cleaned everything up...');
             this.setState('info.connection', false, true);
@@ -131,7 +134,7 @@ class hs100Controll extends utils.Adapter {
     async setDevice(ip, dp, state) {
         let devName = '';
         try {
-            const device = await this.client.getDevice({host: ip});
+            const device = await this.getKasaDevice(ip);
             if (!device) {
                 return;
             }
@@ -180,7 +183,7 @@ class hs100Controll extends utils.Adapter {
         const ip_state = this.ip_replace(ip);
 
         try {
-            const result = await this.client.getDevice({host: ip});
+            const result = await this.getKasaDevice(ip);
             if (!result) {
                 return;
             }
@@ -214,6 +217,34 @@ class hs100Controll extends utils.Adapter {
             if (!this.config.warning) {
                 this.log.warn(`Socket connection Timeout ${ip_state} ${dev_name} please reconnect the Device`);
             }
+        }
+    }
+
+    /**
+     * Gets the device over the protocol set for it: "legacy" (XOR on port 9999), "klap"
+     * (HTTP on port 80, newer Kasa firmware) or "auto", which tries 9999 first and moves to
+     * KLAP for good once the device refuses that port.
+     *
+     * @param {string} ip - the device's IP address, as configured
+     */
+    async getKasaDevice(ip) {
+        const configured = (this.config.devices || []).find(device => device.ip === ip);
+        const protocol = (configured && configured.protocol) || 'auto';
+        const klap = {transport: 'klap'};
+
+        if (protocol === 'klap' || (protocol === 'auto' && this.klapDetected.has(ip))) {
+            return this.client.getDevice({host: ip, defaultSendOptions: klap}, klap);
+        }
+        try {
+            return await this.client.getDevice({host: ip});
+        } catch (error) {
+            if (protocol !== 'auto' || !/ECONNREFUSED/.test(String(error && (error.code || error.message)))) {
+                throw error;
+            }
+            const device = await this.client.getDevice({host: ip, defaultSendOptions: klap}, klap);
+            this.klapDetected.add(ip);
+            this.log.info(`${ip} refused port 9999 and answers over KLAP, using KLAP from now on`);
+            return device;
         }
     }
 
@@ -352,7 +383,7 @@ class hs100Controll extends utils.Adapter {
         try {
             this.log.debug(`create_state for IP : ${ip}`);
 
-            const result = await this.client.getDevice({host: ip});
+            const result = await this.getKasaDevice(ip);
 
             if (result) {
                 hs_model = result.model;
@@ -405,6 +436,11 @@ class hs100Controll extends utils.Adapter {
     }
 
     async initialization() {
+        this.client.klapCredentials = {
+            username: this.config.klapUsername || '',
+            password: this.config.klapPassword || '',
+        };
+
         if (this.config.devices === undefined) {
             this.log.debug(`initialization undefined No one IP configured`);
         }
