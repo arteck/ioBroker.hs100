@@ -8,5 +8,10 @@
     "Add new devices": "Dodaj nowe urządzenia",
     "interval": "Interwał [sek]",
     "IP Address": "Adres IP",
-    "Device Name": "Nazwa urządzenia"
+    "Device Name": "Nazwa urządzenia",
+    "TP-Link account (KLAP devices)": "TP-Link account (KLAP devices)",
+    "Newer Kasa firmware is controlled over KLAP and needs the TP-Link account the device was set up with. Devices never added to an account work without it.": "Newer Kasa firmware is controlled over KLAP and needs the TP-Link account the device was set up with. Devices never added to an account work without it.",
+    "TP-Link account email": "TP-Link account email",
+    "TP-Link account password": "TP-Link account password",
+    "Protocol": "Protocol"
 }
