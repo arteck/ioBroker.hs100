@@ -1,8 +1,8 @@
 'use strict';
 
 const assert = require('assert');
-const crypto = require('crypto');
-const http = require('http');
+const crypto = require('node:crypto');
+const http = require('node:http');
 const KlapConnection = require('./lib/tplink-smarthome-api/network/klap-connection').default;
 const {Client} = require('./lib/tplink-smarthome-api');
 

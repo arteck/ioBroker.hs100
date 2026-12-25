@@ -21,10 +21,15 @@ class FakeAdapter {
     setForeignState(id, val) {
         this.states[id] = val;
     }
+    async setStateAsync() {}
+    async setForeignStateAsync(id, val) {
+        this.states[id] = val;
+    }
     async extendObjectAsync(id, obj) {
         this.objects[id] = obj;
     }
     subscribeForeignStates() {}
+    async subscribeForeignStatesAsync() {}
 }
 
 function loadAdapter() {
