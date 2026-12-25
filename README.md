@@ -27,7 +27,7 @@ set up with (Main Settings); devices never added to an account accept the Kasa s
 
 ------------------------------------------------------------------------------
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.2.0 (2026-12-25)
 * (AlanSRU) Support Kasa devices that use KLAP (HTTP, port 80) instead of port 9999: per-device protocol (auto, legacy, KLAP) and an optional TP-Link account
 * (Erniesoft) fix [undefined is not a valid state value](https://github.com/arteck/ioBroker.hs100/issues/459)
 * (arteck) fix [sentry](https://github.com/arteck/ioBroker.hs100/issues/453)
@@ -45,10 +45,6 @@ set up with (Main Settings); devices never added to an account accept the Kasa s
 
 ### 3.0.4 (2025-04-04)
 (arteck) add i18n language folder
-
-### 3.0.3 (2025-04-02)
-(arteck) correct translations
-
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

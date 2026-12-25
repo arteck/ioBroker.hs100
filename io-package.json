@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "hs100",
-    "version": "3.1.0",
+    "version": "3.2.0",
     "news": {
+      "3.2.0": {
+        "en": "Support Kasa devices that use KLAP (HTTP, port 80) instead of port 9999: per-device protocol (auto, legacy, KLAP) and an optional TP-Link account\nfix [undefined is not a valid state value](https://github.com/arteck/ioBroker.hs100/issues/459)\nfix [sentry](https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "de": "Unterstützt Kasa-Geräte mit KLAP (HTTP, Port 80) statt Port 9999: pro Gerät (Auto, Legacy, KLAP) und optionales TP-Link-Konto\nfix [undefined ist kein Statuswert] (https://github.com/arteck/ioBroker.hs100/issues/459)\nfix [Wache] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "ru": "Поддержка устройств Kasa, использующих KLAP (HTTP, порт 80) вместо порта 9999: протокол для каждого устройства (auto, legacy, KLAP) и дополнительная учетная запись TP-Link\nfix [undefined не является допустимым значением состояния] (https://github.com/arteck/ioBroker.hs100/issues/459)\nисправить [часовой] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "pt": "Suporta dispositivos Kasa que usam KLAP (HTTP, porta 80) em vez da porta 9999: protocolo por dispositivo (auto, legado, KLAP) e conta TP-Link opcional\nfix [undefined não é um estado válido] (https://github.com/arteck/ioBroker.hs100/issues/459)\nfix [entry] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "nl": "Ondersteuning voor Kasa-apparaten die gebruik maken van KLAP (HTTP, poort 80) in plaats van poort 9999: protocol per apparaat (auto, legacy, KLAP) en een optioneel TP-Link-account\nfix [undefined is geen geldige statuswaarde] (https://github.com/arteck/ioBroker.hs100/issues/459)\nrepareren [schildwacht] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "fr": "Supportez les appareils Kasa qui utilisent KLAP (HTTP, port 80) au lieu du port 9999 : protocole par appareil (auto, legacy, KLAP) et compte TP-Link en option\nfix [valeur d'état non définie] (https://github.com/arteck/ioBroker.hs100/issues/459)\nfix [sentry] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "it": "Supporta i dispositivi Kasa che usano KLAP (HTTP, porta 80) anziché 9999: protocollo per dispositivo (auto, legacy, KLAP) e un account TP-Link opzionale\nfix [undefined non è un valore valido] (https://github.com/arteck/ioBroker.hs100/issues/459)\nfix [sentry] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "es": "Soporta dispositivos Kasa que usan KLAP (HTTP, puerto 80) en lugar del puerto 9999: protocolo por dispositivo (auto, legacy, KLAP) y una cuenta TP-Link opcional\nfix [indefinido no es un valor de estado válido] (https://github.com/arteck/ioBroker.hs100/issues/459)\nfix [centinela] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "pl": "Obsługa urządzeń Kasa, które używają KLAP (HTTP, port 80) zamiast portu 9999: protokół dla każdego urządzenia (auto, starszy, KLAP) i opcjonalne konto TP-Link\nfix [undefined nie jest prawidłową wartością stanu] (https://github.com/arteck/ioBroker.hs100/issues/459)\nnaprawić [wartownik] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "uk": "Підтримка пристроїв Kasa, які використовують KLAP (HTTP, порт 80) замість порту 9999: протокол для кожного пристрою (авто, застарілий, KLAP) та додатковий обліковий запис TP-Link\nвиправити [undefined не є дійсним значенням стану] (https://github.com/arteck/ioBroker.hs100/issues/459)\nвиправити [сторожовий] (https://github.com/arteck/ioBroker.hs100/issues/453)",
+        "zh-cn": "支持使用 KLAP（HTTP，端口 80）而不是端口 9999 的 Kasa 设备：每台设备协议（自动、旧版、KLAP）和可选的 TP-Link 帐户\n修复 [未定义不是有效的状态值] (https://github.com/arteck/ioBroker.hs100/issues/459)\n修复 [哨兵] (https://github.com/arteck/ioBroker.hs100/issues/453)"
+      },
       "3.1.0": {
         "en": "Dependencies have been updated\nAdapter requires node.js >= 22 now\nredesign",
         "de": "Abhängigkeiten wurden aktualisiert\nAdapter benötigt jetzt node.js >= 22\nUmgestaltung",
@@ -80,19 +93,6 @@
         "pl": "(simatec) Odpowiednia konstrukcja",
         "uk": "(Simatec) Відповідальний дизайн",
         "zh-cn": "(静音) 反应设计"
-      },
-      "3.0.1": {
-        "en": "add i18n folder",
-        "de": "i18n ordner hinzufügen",
-        "ru": "добавить папку i18n",
-        "pt": "adicionar pasta i18n",
-        "nl": "i18n-map toevoegen",
-        "fr": "ajouter le dossier i18n",
-        "it": "aggiungere cartella i18n",
-        "es": "añadir carpeta i18n",
-        "pl": "dodaj folder i18n",
-        "uk": "додати папку i18n",
-        "zh-cn": "添加 i18n 文件夹"
       }
     },
     "titleLang": {
@@ -168,8 +168,12 @@
     "klapUsername": "",
     "klapPassword": ""
   },
-  "encryptedNative": ["klapPassword"],
-  "protectedNative": ["klapPassword"],
+  "encryptedNative": [
+    "klapPassword"
+  ],
+  "protectedNative": [
+    "klapPassword"
+  ],
   "objects": [],
   "instanceObjects": [
     {
