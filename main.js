@@ -330,10 +330,13 @@ class hs100Controll extends utils.Adapter {
         if (result.sysInfo.is_dimmable == 1) {
             const lightState = result.sysInfo.light_state;
 
-            this.setForeignState(`${this.namespace}.${ip_state}.brightness`, lightState.brightness, true);
-            this.setForeignState(`${this.namespace}.${ip_state}.color_temp`, lightState.color_temp, true);
-            this.setForeignState(`${this.namespace}.${ip_state}.hue`, lightState.hue, true);
-            this.setForeignState(`${this.namespace}.${ip_state}.saturation`, lightState.saturation, true);
+            for (const key of ['brightness', 'color_temp', 'hue', 'saturation']) {
+                const value = lightState?.[key];
+
+                if (value !== undefined) {
+                    this.setForeignState(`${this.namespace}.${ip_state}.${key}`, value, true);
+                }
+            }
         }
     }
 
