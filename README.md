@@ -51,7 +51,7 @@ set up with (Main Settings); devices never added to an account accept the Kasa s
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2014-2026 Arthur Rupp arteck@outlook.com
+Copyright (c) 2014-2027 Arthur Rupp arteck@outlook.com
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
